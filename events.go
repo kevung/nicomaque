@@ -45,6 +45,7 @@ const (
 	EvResult          EventKind = "result"           // MatchID, Winner, ScoreA, ScoreB, Forfeit
 	EvResultCorrected EventKind = "result_corrected" // idem, remplace le résultat précédent
 	EvMatchCancelled  EventKind = "match_cancelled"  // MatchID (match lancé par erreur)
+	EvResultWithdrawn EventKind = "result_withdrawn" // MatchID : le résultat saisi est retiré, le match redevient en cours
 	EvBye             EventKind = "bye"              // Phase, Player, Label
 	// EvByeCancelled : Phase, ID, Round. Une exemption posée par erreur dans une phase manuelle
 	// est retirée, tant que la phase n'est pas finie. Nulle part ailleurs : le moteur y donne
@@ -298,6 +299,11 @@ func CancelEvent(id MatchID, now time.Time) Event {
 }
 
 // LengthChangedEvent : nouvelle longueur pour les matchs à venir d'une phase.
+// WithdrawalEvent retire le résultat saisi d'un match terminé, qui redevient en cours.
+func WithdrawalEvent(id MatchID, now time.Time) Event {
+	return Event{Version: JournalVersion, Kind: EvResultWithdrawn, Time: now, MatchID: id}
+}
+
 func LengthChangedEvent(phase, length int, now time.Time) Event {
 	return Event{Version: JournalVersion, Kind: EvLengthChanged, Time: now, Phase: phase, Length: length}
 }

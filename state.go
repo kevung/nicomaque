@@ -393,6 +393,10 @@ func (s *State) Apply(ev Event) error {
 		avant := s.aliveInSwiss()
 		s.recompute()
 		s.noteRevived(avant)
+	case EvResultWithdrawn:
+		if err := s.applyResultWithdrawn(ev); err != nil {
+			return err
+		}
 	case EvBye:
 		ph := s.phaseOf(ev.Phase)
 		if ph == nil {

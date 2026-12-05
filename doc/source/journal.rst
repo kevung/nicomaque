@@ -76,6 +76,7 @@ Structure d'un événement
        EvResult          EventKind = "result"
        EvResultCorrected EventKind = "result_corrected"
        EvMatchCancelled  EventKind = "match_cancelled"
+       EvResultWithdrawn EventKind = "result_withdrawn"
        EvBye             EventKind = "bye"
        EvByeCancelled    EventKind = "bye_cancelled"
        EvDraw            EventKind = "draw"
@@ -194,6 +195,8 @@ Champs utilisés par type
 | ``result_corrected``   | idem                                                                    |
 +------------------------+-------------------------------------------------------------------------+
 | ``match_cancelled``    | ``MatchID``                                                             |
++------------------------+-------------------------------------------------------------------------+
+| ``result_withdrawn``   | ``MatchID``                                                             |
 +------------------------+-------------------------------------------------------------------------+
 | ``bye``                | ``Phase``, ``ID``, ``Round``, ``Label``                                 |
 +------------------------+-------------------------------------------------------------------------+
@@ -524,6 +527,28 @@ initiale suivie d'un recalcul complet (plus coûteux, mais correct).
 Le match reste dans ``MatchOrder`` et dans ``Matches`` : le journal ne perd rien. Il est simplement
 ignoré par tous les calculs (comptabilité, adversaires rencontrés, graphes).
 
+``result_withdrawn``
+~~~~~~~~~~~~~~~~~~~~
+
+::
+
+   m := s.Matches[MatchID] ; si absent → erreur
+   si m.Status ≠ Finished → erreur « sans résultat à retirer »
+   si le tournoi est clos → erreur (``reopened`` d'abord)
+   si m.Phase ≠ phase courante → erreur « phase close »
+   si un match non annulé a pu lire ce résultat → erreur, qui le nomme :
+        un match d'une phase ultérieure,
+        un match d'une ronde suisse ultérieure de la même phase,
+        un match d'un des deux joueurs lancé après m
+   m.Status = Running ; m.Winner, m.ScoreA, m.ScoreB, m.Forfeit, m.End remis à zéro
+   avant := aliveInSwiss() ; recompute() ; noteRevived(avant)
+
+Le match redevient en cours, comme si rien n'avait été saisi ; un ``result`` le termine de
+nouveau. Le refus est large parce que le moteur ne sait pas toujours dire quel match suivant
+dépend du résultat (un appariement suisse lit tout le classement) : le directeur annule d'abord
+ces matchs (``match_cancelled``), ou corrige le résultat (``result_corrected``), dont la
+réparation est proposée (:ref:`propositions`).
+
 ``bye``
 ~~~~~~~
 
@@ -829,6 +854,7 @@ plusieurs actions ``start_match`` d'un même lot, il doit appeler ``EventFromAct
 ``ResultEvent`` construit ``{Version, Kind: result, MatchID, Winner, ScoreA, ScoreB, Time}``.
 ``ForfeitEvent`` est le même événement avec ``Forfeit = true`` et sans score ;
 ``CorrectionEvent`` a les champs de ``ResultEvent`` avec ``Kind = result_corrected``.
+``WithdrawalEvent`` construit ``{Version, Kind: result_withdrawn, MatchID, Time}``.
 ``WithNote`` attache une remarque (``Text``) à un événement de résultat.
 
 Boucle d'intégration côté hôte
