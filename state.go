@@ -392,11 +392,8 @@ func (s *State) Apply(ev Event) error {
 		if m.Status != Finished {
 			return fmt.Errorf("match %s : aucun résultat à retirer", ev.MatchID)
 		}
-		// Un joueur retiré ne rejoue pas : le match rendu en cours n'aurait plus d'issue.
-		for _, p := range []PlayerID{m.A, m.B} {
-			if s.Withdrawn[p] {
-				return fmt.Errorf("match %s : joueur %s retiré du tournoi", ev.MatchID, p)
-			}
+		if err := s.withdrawalRefusal(m); err != nil {
+			return err
 		}
 		m.Status, m.Winner, m.ScoreA, m.ScoreB, m.Forfeit, m.End = Running, "", 0, 0, false, time.Time{}
 		avant := s.aliveInSwiss()

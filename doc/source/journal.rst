@@ -534,7 +534,11 @@ ignoré par tous les calculs (comptabilité, adversaires rencontrés, graphes).
 
    m := s.Matches[MatchID] ; si absent → erreur « match inconnu »
    si m.Status ≠ Finished → erreur « aucun résultat à retirer »
-   si m.A ou m.B est retiré du tournoi → erreur
+   refus *WithdrawalRefusal (Reason) :
+        tournoi clos → tournament_closed
+        phase du match close (passage fait, ou consolante abandonnée) → phase_closed
+        m.A ou m.B retiré du tournoi → player_withdrawn
+        m.A ou m.B dans un autre match en cours → player_busy
    m.Status = Running ; m.Winner = "" ; m.ScoreA = m.ScoreB = 0 ; m.Forfeit = false ; m.End = zéro
    avant := aliveInSwiss() ; recompute() ; noteRevived(avant)
 

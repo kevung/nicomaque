@@ -345,3 +345,17 @@ func PhaseName(p PhaseConfig) string {
 	}
 	return p.Kind
 }
+
+func (r *WithdrawalRefusal) Error() string {
+	switch r.Reason {
+	case RefusalTournamentClosed:
+		return fmt.Sprintf("match %s : le tournoi est clos, son résultat ne se retire plus (rouvrez-le d'abord)", r.Match)
+	case RefusalPhaseClosed:
+		return fmt.Sprintf("match %s : la phase %d est close, son résultat ne se retire plus", r.Match, r.Phase)
+	case RefusalPlayerBusy:
+		return fmt.Sprintf("match %s : %s joue un autre match, le résultat ne se retire pas tant qu'il est en cours", r.Match, r.Player)
+	case RefusalPlayerWithdrawn:
+		return fmt.Sprintf("match %s : %s a quitté le tournoi, le résultat ne se retire pas", r.Match, r.Player)
+	}
+	return fmt.Sprintf("match %s : retrait du résultat refusé (%s)", r.Match, r.Reason)
+}

@@ -162,3 +162,47 @@ func (s *State) matchOf(g *GMatch) *Match {
 	}
 	return m
 }
+
+// WithdrawalRefusal : le retrait du résultat de Match est refusé, parce que l'état qui en
+// sortirait ne se répare pas par des annulations (Reason : RefusalTournamentClosed,
+// RefusalPhaseClosed, RefusalPlayerBusy, RefusalPlayerWithdrawn ; Player pour les deux
+// derniers). Seul le graphe d'une phase ouverte se répare : bracket_source_unplayed et
+// l'annulation en série.
+type WithdrawalRefusal struct {
+	Match  MatchID  `json:"match"`
+	Reason string   `json:"reason"`
+	Phase  int      `json:"phase"`
+	Player PlayerID `json:"player,omitempty"`
+}
+
+// Raisons d'un WithdrawalRefusal.
+const (
+	RefusalTournamentClosed = "tournament_closed" // le classement final est figé
+	RefusalPhaseClosed      = "phase_closed"      // la phase suivante a pris ses entrants
+	RefusalPlayerBusy       = "player_busy"       // un joueur du match en joue un autre
+	RefusalPlayerWithdrawn  = "player_withdrawn"  // un joueur du match a quitté le tournoi
+)
+
+// withdrawalRefusal dit si le résultat de m peut être retiré. Un tournoi clos garderait un
+// classement final périmé ; une phase close a déjà transmis ses qualifiés ; un joueur en
+// match ailleurs se retrouverait dans deux matchs en cours ; un joueur retiré ne rejoue pas.
+func (s *State) withdrawalRefusal(m *Match) error {
+	refus := func(reason string, p PlayerID) error {
+		return &WithdrawalRefusal{Match: m.ID, Reason: reason, Phase: m.Phase, Player: p}
+	}
+	if s.Finished {
+		return refus(RefusalTournamentClosed, "")
+	}
+	if ph := s.phaseOf(m.Phase); ph != nil && (ph.Done || ph.Waived) {
+		return refus(RefusalPhaseClosed, "")
+	}
+	for _, p := range []PlayerID{m.A, m.B} {
+		if s.Withdrawn[p] {
+			return refus(RefusalPlayerWithdrawn, p)
+		}
+		if s.busy(p) {
+			return refus(RefusalPlayerBusy, p)
+		}
+	}
+	return nil
+}
