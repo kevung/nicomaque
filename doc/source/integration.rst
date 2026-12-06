@@ -94,6 +94,7 @@ Constructeur                                Usage
 ``ResultEvent``                             saisir un résultat
 ``CorrectionEvent``                         corriger un résultat
 ``CancelEvent``                             annuler un match lancé par erreur
+``ResultWithdrawnEvent``                    retirer un résultat saisi par erreur
 ``TableChangedEvent``                       changer la table d'un match
 ``LengthChangedEvent``                      changer la longueur des matchs d'une phase
 ``ConfigChangedEvent``                      remplacer la configuration entière

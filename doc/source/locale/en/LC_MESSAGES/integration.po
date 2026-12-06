@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nicomaque \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-28 14:03+0100\n"
+"POT-Creation-Date: 2026-12-06 01:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -302,50 +302,58 @@ msgid "annuler un match lancé par erreur"
 msgstr "cancel a match started by mistake"
 
 #: ../../source/integration.rst:97
+msgid "``ResultWithdrawnEvent``"
+msgstr "``ResultWithdrawnEvent``"
+
+#: ../../source/integration.rst:97
+msgid "retirer un résultat saisi par erreur"
+msgstr "withdraw a result entered by mistake"
+
+#: ../../source/integration.rst:98
 msgid "``TableChangedEvent``"
 msgstr "``TableChangedEvent``"
 
-#: ../../source/integration.rst:97
+#: ../../source/integration.rst:98
 msgid "changer la table d'un match"
 msgstr "change a match's table"
 
-#: ../../source/integration.rst:98
+#: ../../source/integration.rst:99
 msgid "``LengthChangedEvent``"
 msgstr "``LengthChangedEvent``"
 
-#: ../../source/integration.rst:98
+#: ../../source/integration.rst:99
 msgid "changer la longueur des matchs d'une phase"
 msgstr "change the match length of a phase"
 
-#: ../../source/integration.rst:99
+#: ../../source/integration.rst:100
 msgid "``ConfigChangedEvent``"
 msgstr "``ConfigChangedEvent``"
 
-#: ../../source/integration.rst:99
+#: ../../source/integration.rst:100
 msgid "remplacer la configuration entière"
 msgstr "replace the entire configuration"
 
-#: ../../source/integration.rst:100
+#: ../../source/integration.rst:101
 msgid "``ReopenedEvent``"
 msgstr "``ReopenedEvent``"
 
-#: ../../source/integration.rst:100
+#: ../../source/integration.rst:101
 msgid "rouvrir un tournoi clos"
 msgstr "reopen a closed tournament"
 
-#: ../../source/integration.rst:101
+#: ../../source/integration.rst:102
 msgid "``NoteEvent``"
 msgstr "``NoteEvent``"
 
-#: ../../source/integration.rst:101
+#: ../../source/integration.rst:102
 msgid "consigner une note libre"
 msgstr "record a free-form note"
 
-#: ../../source/integration.rst:105
+#: ../../source/integration.rst:106
 msgid "Règles à respecter"
 msgstr "Rules to follow"
 
-#: ../../source/integration.rst:107
+#: ../../source/integration.rst:108
 msgid ""
 "**Le journal n'est jamais modifié.** Une correction, une annulation, un "
 "retrait sont des événements ajoutés."
@@ -353,7 +361,7 @@ msgstr ""
 "**The journal is never modified.** A correction, a cancellation, a "
 "withdrawal are events that are appended."
 
-#: ../../source/integration.rst:109
+#: ../../source/integration.rst:110
 msgid ""
 "**Rien de ce qui sort du moteur n'est un texte à afficher.** Libellés de "
 "match, notes de classement, avertissements et raisons d'attente sont des "
@@ -365,7 +373,7 @@ msgstr ""
 ":ref:`journal`). The root package provides a French rendering (``fr.go``)"
 " for the console and the examples."
 
-#: ../../source/integration.rst:112
+#: ../../source/integration.rst:113
 msgid ""
 "**Les tirages sont enregistrés.** L'événement ``draw`` contient le "
 "placement obtenu ; rejouer un journal ne dépend donc pas de l'algorithme "
@@ -375,7 +383,7 @@ msgstr ""
 "obtained; replaying a journal therefore does not depend on the draw "
 "algorithm."
 
-#: ../../source/integration.rst:114
+#: ../../source/integration.rst:115
 msgid ""
 "**Le moteur n'a pas d'horloge.** ``Propose()`` utilise l'horodatage du "
 "dernier événement ; pour les micro-rondes et les pauses, appeler "
@@ -385,11 +393,11 @@ msgstr ""
 " event; for micro-rounds and breaks, call ``ProposeAt`` with the real "
 "time."
 
-#: ../../source/integration.rst:118
+#: ../../source/integration.rst:119
 msgid "Affichage"
 msgstr "Display"
 
-#: ../../source/integration.rst:120
+#: ../../source/integration.rst:121
 msgid ""
 "Le paquet ``render`` produit des pages HTML autonomes (un fichier, "
 "feuille de style embarquée, aucun script) à partir de l'état et d'un "

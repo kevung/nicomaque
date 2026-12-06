@@ -287,6 +287,9 @@ func (w Warning) String() string {
 	case WarnBracketWrongPlayers:
 		return fmt.Sprintf("match %s (%s %s) : joueurs %s/%s mais le tableau attend %s/%s",
 			w.Match, sectionName(w.Section), w.Label.String(), w.A, w.B, w.ExpectedA, w.ExpectedB)
+	case WarnBracketSourceUnplayed:
+		return fmt.Sprintf("match %s (%s %s) : joueurs %s/%s lancés avant qu'un match qui les désigne ait un résultat",
+			w.Match, sectionName(w.Section), w.Label.String(), w.A, w.B)
 	case WarnScoreOverLength:
 		return fmt.Sprintf("match %s : score %d-%d au-delà de la longueur %d", w.Match, w.ScoreA, w.ScoreB, w.Length)
 	case WarnEndsInBreak:

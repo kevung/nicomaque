@@ -172,7 +172,7 @@ Recalcul complet
 
    func (s *State) recompute()
 
-Déclenché par ``player_withdrawn`` (immédiat), ``result_corrected``, ``match_cancelled``,
+Déclenché par ``player_withdrawn`` (immédiat), ``result_corrected``, ``result_withdrawn``, ``match_cancelled``,
 ``config_changed``, par ``player_added`` sur une place d'exemption (``slot``), et par ``result``
 quand un retrait différé prend effet (l'un des deux joueurs du match vient de passer dans
 ``Withdrawn``).
@@ -230,7 +230,9 @@ français est ``Warning.String()``, ``fr.go``).
 Pour chaque match non annulé rattaché à un ``GMatch`` dont les deux places sont connues : si
 l'ensemble ``{m.A, m.B}`` diffère de ``{g.Players[0], g.Players[1]}``, l'avertissement
 ``bracket_wrong_players`` (``Match``, ``Section``, ``Label``, ``A``, ``B``, ``ExpectedA`` =
-``g.Players[0]``, ``ExpectedB`` = ``g.Players[1]``).
+``g.Players[0]``, ``ExpectedB`` = ``g.Players[1]``). Si l'une des places n'est plus connue — un
+match qui l'alimente a perdu son résultat (``result_withdrawn``, ``match_cancelled``) après le
+lancement —, l'avertissement ``bracket_source_unplayed``, mêmes champs.
 
 Pour chaque match terminé de longueur ``> 0`` dont un score dépasse la longueur annoncée,
 l'avertissement ``score_over_length`` (``Match``, ``Length``, ``ScoreA``, ``ScoreB``).
@@ -259,7 +261,7 @@ score est **enregistré** malgré tout : pendant un tournoi, c'est la parole du 
 moteur le signale, il ne le refuse pas.
 
 ``check`` est rappelée après **tout événement qui touche un match** : ``result``, ``match_started``
-et ``table_changed`` directement, les autres (``result_corrected``, ``match_cancelled``,
+et ``table_changed`` directement, les autres (``result_corrected``, ``result_withdrawn``, ``match_cancelled``,
 ``player_withdrawn``, ``config_changed``) par ``recompute``, qui la termine (puis de nouveau par
 ``noteRevived`` après une correction ou une annulation). Un avertissement qui
 n'apparaîtrait qu'après une correction sans rapport ne servirait à rien : le TD doit le voir au
@@ -269,7 +271,7 @@ change donc rien à ce que ``check`` regarde.
 Elle parcourt les **graphes** et non les matchs — chaque place connaît son match par ``MatchID`` —
 parce que chercher, pour chaque match, sa place dans toutes les sections serait quadratique, et
 ``check`` tourne à chaque résultat. L'ordre des avertissements est : pour chaque match dans l'ordre
-de ``MatchOrder`` (celui que le TD lit), ``bracket_wrong_players`` puis ``score_over_length`` ;
+de ``MatchOrder`` (celui que le TD lit), ``bracket_wrong_players`` (ou ``bracket_source_unplayed``) puis ``score_over_length`` ;
 ensuite ``correction_eliminates_running`` et ``correction_revives`` ; enfin ``table_shared``.
 
 ``State.Warnings`` **doit être vide** dans un tournoi mené normalement ; c'est un invariant vérifié

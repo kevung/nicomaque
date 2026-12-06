@@ -42,14 +42,8 @@ func (s *State) proposeRepair(ph *PhaseState) []Action {
 	for si, sec := range ph.Sections {
 		for i := range sec.Matches {
 			g := &sec.Matches[i]
-			if g.MatchID == "" || g.Players[0] == "" || g.Players[1] == "" {
-				continue
-			}
 			m := s.matchOf(g)
-			if m == nil {
-				continue
-			}
-			if (g.Players[0] == m.A && g.Players[1] == m.B) || (g.Players[0] == m.B && g.Players[1] == m.A) {
+			if m == nil || !placeOffKey(g, m) {
 				continue
 			}
 			if touchée == nil {
@@ -145,6 +139,16 @@ func (s *State) proposeSwissRepair(ph *PhaseState) []Action {
 			Match: m.ID, A: m.A, B: m.B})
 	}
 	return acts
+}
+
+// placeOffKey dit si le match lancé à une place ne s'y accorde plus : joué par d'autres joueurs
+// que ceux qu'elle attend, ou par des joueurs qu'elle ne connaît pas encore — un match qui
+// l'alimente a perdu son résultat (retrait, annulation) après qu'elle a été jouée.
+func placeOffKey(g *GMatch, m *Match) bool {
+	if g.Players[0] == "" || g.Players[1] == "" {
+		return true
+	}
+	return !((g.Players[0] == m.A && g.Players[1] == m.B) || (g.Players[0] == m.B && g.Players[1] == m.A))
 }
 
 // matchOf : le match joué à cette place, s'il en existe un qui compte encore.

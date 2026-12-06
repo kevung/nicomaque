@@ -76,6 +76,7 @@ Structure d'un événement
        EvResult          EventKind = "result"
        EvResultCorrected EventKind = "result_corrected"
        EvMatchCancelled  EventKind = "match_cancelled"
+       EvResultWithdrawn EventKind = "result_withdrawn"
        EvBye             EventKind = "bye"
        EvByeCancelled    EventKind = "bye_cancelled"
        EvDraw            EventKind = "draw"
@@ -194,6 +195,8 @@ Champs utilisés par type
 | ``result_corrected``   | idem                                                                    |
 +------------------------+-------------------------------------------------------------------------+
 | ``match_cancelled``    | ``MatchID``                                                             |
++------------------------+-------------------------------------------------------------------------+
+| ``result_withdrawn``   | ``MatchID``                                                             |
 +------------------------+-------------------------------------------------------------------------+
 | ``bye``                | ``Phase``, ``ID``, ``Round``, ``Label``                                 |
 +------------------------+-------------------------------------------------------------------------+
@@ -524,6 +527,22 @@ initiale suivie d'un recalcul complet (plus coûteux, mais correct).
 Le match reste dans ``MatchOrder`` et dans ``Matches`` : le journal ne perd rien. Il est simplement
 ignoré par tous les calculs (comptabilité, adversaires rencontrés, graphes).
 
+``result_withdrawn``
+~~~~~~~~~~~~~~~~~~~~
+
+::
+
+   m := s.Matches[MatchID] ; si absent → erreur « match inconnu »
+   si m.Status ≠ Finished → erreur « aucun résultat à retirer »
+   si m.A ou m.B est retiré du tournoi → erreur
+   m.Status = Running ; m.Winner = "" ; m.ScoreA = m.ScoreB = 0 ; m.Forfeit = false ; m.End = zéro
+   avant := aliveInSwiss() ; recompute() ; noteRevived(avant)
+
+Le résultat saisi par erreur (match pas fini, mauvaise table) est retiré ; le match redevient en
+cours et se saisit de nouveau par ``result``. Les matchs déjà lancés à partir de ce résultat
+restent : ``check`` les signale (``bracket_source_unplayed``) et ``proposeRepair`` en propose
+l'annulation, comme après une correction.
+
 ``bye``
 ~~~~~~~
 
@@ -789,6 +808,7 @@ Construction d'événements
    func RepechageEvent(phase int, section string, withdrawn, replacement PlayerID, now time.Time) Event
    func CorrectionEvent(id MatchID, winner PlayerID, scoreA, scoreB int, now time.Time) Event
    func CancelEvent(id MatchID, now time.Time) Event
+   func ResultWithdrawnEvent(id MatchID, now time.Time) Event
    func LengthChangedEvent(phase, length int, now time.Time) Event
    func ConfigChangedEvent(cfg Config, now time.Time) Event
    func ReopenedEvent(now time.Time) Event
@@ -829,6 +849,7 @@ plusieurs actions ``start_match`` d'un même lot, il doit appeler ``EventFromAct
 ``ResultEvent`` construit ``{Version, Kind: result, MatchID, Winner, ScoreA, ScoreB, Time}``.
 ``ForfeitEvent`` est le même événement avec ``Forfeit = true`` et sans score ;
 ``CorrectionEvent`` a les champs de ``ResultEvent`` avec ``Kind = result_corrected``.
+``ResultWithdrawnEvent`` construit ``{Version, Kind: result_withdrawn, MatchID, Time}``.
 ``WithNote`` attache une remarque (``Text``) à un événement de résultat.
 
 Boucle d'intégration côté hôte

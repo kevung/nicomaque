@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nicomaque \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:57+0100\n"
+"POT-Creation-Date: 2026-12-06 01:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -86,46 +86,54 @@ msgid "``match_cancelled``"
 msgstr "``match_cancelled``"
 
 #: ../../source/annexe_conception.rst:26
+msgid "résultat saisi par erreur"
+msgstr "result entered by mistake"
+
+#: ../../source/annexe_conception.rst:26
+msgid "``result_withdrawn``"
+msgstr "``result_withdrawn``"
+
+#: ../../source/annexe_conception.rst:27
 msgid "joueur qui abandonne"
 msgstr "player who drops out"
 
-#: ../../source/annexe_conception.rst:26
+#: ../../source/annexe_conception.rst:27
 msgid "``player_withdrawn``"
 msgstr "``player_withdrawn``"
 
-#: ../../source/annexe_conception.rst:27
+#: ../../source/annexe_conception.rst:28
 msgid "fiche de joueur erronée"
 msgstr "incorrect player record"
 
-#: ../../source/annexe_conception.rst:27
+#: ../../source/annexe_conception.rst:28
 msgid "``player_updated``"
 msgstr "``player_updated``"
 
-#: ../../source/annexe_conception.rst:28
+#: ../../source/annexe_conception.rst:29
 msgid "joueur absent pour un temps"
 msgstr "player absent for a while"
 
-#: ../../source/annexe_conception.rst:28
+#: ../../source/annexe_conception.rst:29
 msgid "``player_unavailable``, ``player_available``"
 msgstr "``player_unavailable``, ``player_available``"
 
-#: ../../source/annexe_conception.rst:30
+#: ../../source/annexe_conception.rst:31
 msgid "configuration à changer"
 msgstr "configuration to change"
 
-#: ../../source/annexe_conception.rst:30
+#: ../../source/annexe_conception.rst:31
 msgid "``config_changed``"
 msgstr "``config_changed``"
 
-#: ../../source/annexe_conception.rst:31
+#: ../../source/annexe_conception.rst:32
 msgid "tournoi clos à corriger"
 msgstr "closed tournament to correct"
 
-#: ../../source/annexe_conception.rst:31
+#: ../../source/annexe_conception.rst:32
 msgid "``reopened``"
 msgstr "``reopened``"
 
-#: ../../source/annexe_conception.rst:34
+#: ../../source/annexe_conception.rst:35
 msgid ""
 "Ces événements déclenchent un recalcul complet de la comptabilité des "
 "phases, suivi d'un contrôle de cohérence qui remplit ``State.Warnings`` "
@@ -142,11 +150,11 @@ msgstr ""
 "graph is out of sync, the engine proposes cancelling the inconsistent "
 "matches in series; it cancels nothing by itself."
 
-#: ../../source/annexe_conception.rst:40
+#: ../../source/annexe_conception.rst:41
 msgid "Le moteur propose, le directeur décide"
 msgstr "The engine proposes, the director decides"
 
-#: ../../source/annexe_conception.rst:41
+#: ../../source/annexe_conception.rst:42
 msgid ""
 "Le moteur expose ``Propose``, ``EventFromAction`` et ``Apply``. Aucune "
 "action n'est appliquée d'office ; chaque confirmation produit exactement "
@@ -160,11 +168,11 @@ msgstr ""
 "match whose end falls during a break) is recorded and accompanied by a "
 "warning, not refused."
 
-#: ../../source/annexe_conception.rst:46
+#: ../../source/annexe_conception.rst:47
 msgid "Déterminisme"
 msgstr "Determinism"
 
-#: ../../source/annexe_conception.rst:47
+#: ../../source/annexe_conception.rst:48
 msgid ""
 "``Propose`` ne dépend que du journal. Le générateur pseudo-aléatoire "
 "d'une proposition est initialisé par ``graine·1000003 + nombre "
@@ -181,11 +189,11 @@ msgstr ""
 "return the same proposal. Any iteration over a map whose order influences"
 " a proposal goes through a stable sort."
 
-#: ../../source/annexe_conception.rst:53
+#: ../../source/annexe_conception.rst:54
 msgid "Tirages enregistrés"
 msgstr "Recorded draws"
 
-#: ../../source/annexe_conception.rst:54
+#: ../../source/annexe_conception.rst:55
 msgid ""
 "Tout tirage (placement dans un tableau, composition des groupes) est "
 "écrit dans l'événement ``draw``. Rejouer un journal ne fait pas appel à "
@@ -196,11 +204,11 @@ msgstr ""
 " in the ``draw`` event. Replaying a journal does not call the draw "
 "algorithm: it can evolve without invalidating existing journals."
 
-#: ../../source/annexe_conception.rst:58
+#: ../../source/annexe_conception.rst:59
 msgid "Codes, pas de phrases"
 msgstr "Codes, not sentences"
 
-#: ../../source/annexe_conception.rst:59
+#: ../../source/annexe_conception.rst:60
 msgid ""
 "Libellés de match, notes de classement, avertissements et raisons "
 "d'attente sont des codes structurés ; l'hôte les traduit dans la langue "
@@ -214,11 +222,11 @@ msgstr ""
 "rejects any accented or space-containing string leaving the engine, "
 "except the fields entered by the director."
 
-#: ../../source/annexe_conception.rst:64
+#: ../../source/annexe_conception.rst:65
 msgid "Graphes de matchs comme données"
 msgstr "Match graphs as data"
 
-#: ../../source/annexe_conception.rst:65
+#: ../../source/annexe_conception.rst:66
 msgid ""
 "Tableaux, groupes GSL, poules et consolantes sont des ``Section`` de "
 "``GMatch`` dont chaque place est soit un joueur, soit le vainqueur ou le "
@@ -232,11 +240,11 @@ msgstr ""
 "fixed point. Adding a graph format amounts to writing a section "
 "constructor."
 
-#: ../../source/annexe_conception.rst:70
+#: ../../source/annexe_conception.rst:71
 msgid "Règles en fonctions pures"
 msgstr "Rules as pure functions"
 
-#: ../../source/annexe_conception.rst:71
+#: ../../source/annexe_conception.rst:72
 msgid ""
 "Les règles (appariement, classement, dotation, prévision, feuille "
 "d'appariements) sont dans le paquet ``rules``, sans état, sans entrée-"
@@ -250,11 +258,11 @@ msgstr ""
 " functions: each rule has a single implementation, reusable by other "
 "software."
 
-#: ../../source/annexe_conception.rst:76
+#: ../../source/annexe_conception.rst:77
 msgid "Bibliothèque, pas service"
 msgstr "A library, not a service"
 
-#: ../../source/annexe_conception.rst:77
+#: ../../source/annexe_conception.rst:78
 msgid ""
 "Le moteur s'exécute dans le processus de l'hôte, sans réseau, sans base "
 "de données et sans dépendance externe."
@@ -262,15 +270,15 @@ msgstr ""
 "The engine runs in the host's process, with no network, no database and "
 "no external dependency."
 
-#: ../../source/annexe_conception.rst:81
+#: ../../source/annexe_conception.rst:82
 msgid "Décisions de format"
 msgstr "Format decisions"
 
-#: ../../source/annexe_conception.rst:83
+#: ../../source/annexe_conception.rst:84
 msgid "Suisse à vies plutôt qu'élimination directe"
 msgstr "Swiss with lives rather than single elimination"
 
-#: ../../source/annexe_conception.rst:84
+#: ../../source/annexe_conception.rst:85
 #, no-python-format
 msgid ""
 "En élimination directe, une seule défaite élimine. À 7 points, un joueur "
@@ -285,11 +293,11 @@ msgstr ""
 " elimination (2N − 2 for N players, plus a possible recharge (bracket "
 "reset)), with no constraint on the number of players."
 
-#: ../../source/annexe_conception.rst:89
+#: ../../source/annexe_conception.rst:90
 msgid "Continu par défaut"
 msgstr "Continuous by default"
 
-#: ../../source/annexe_conception.rst:90
+#: ../../source/annexe_conception.rst:91
 msgid ""
 "Un suisse synchrone fait attendre les joueurs 10 à 15 fois plus. Le mode "
 "par rondes reste disponible : plus lisible, doublable sur papier, non "
@@ -305,11 +313,11 @@ msgstr ""
 "has been played. The micro-rounds (``batch_minutes``) pair by batches at "
 "a fixed time."
 
-#: ../../source/annexe_conception.rst:96
+#: ../../source/annexe_conception.rst:97
 msgid "Appariement dans le groupe de même nombre de défaites"
 msgstr "Pairing within the same-losses group"
 
-#: ../../source/annexe_conception.rst:97
+#: ../../source/annexe_conception.rst:98
 msgid ""
 "Pas de score ni de classement intermédiaire. Priorités : un joueur déjà "
 "exempté est apparié en premier ; pas de revanche sauf faute d'autre "
@@ -323,11 +331,11 @@ msgstr ""
 " possible, the engine proposes a fallback match (final or crossed match):"
 " a tournament always ends."
 
-#: ../../source/annexe_conception.rst:102
+#: ../../source/annexe_conception.rst:103
 msgid "Bascule vers un tableau"
 msgstr "Switch-over to a bracket"
 
-#: ../../source/annexe_conception.rst:103
+#: ../../source/annexe_conception.rst:104
 msgid ""
 "Chaque match consomme une vie. Quand la somme des vies restantes atteint "
 "une puissance de 2, le tableau est exact : un joueur à 2 vies occupe deux"
@@ -341,11 +349,11 @@ msgstr ""
 "32-slot bracket for 20 players is therefore normal: its size comes from "
 "the sum of the lives."
 
-#: ../../source/annexe_conception.rst:108
+#: ../../source/annexe_conception.rst:109
 msgid "Aucun départage"
 msgstr "No tie-break"
 
-#: ../../source/annexe_conception.rst:109
+#: ../../source/annexe_conception.rst:110
 msgid ""
 "Un départage arithmétique (Buchholz, différence de points, cote) sépare "
 "deux joueurs qui ont le même parcours à partir d'informations qui ne "
@@ -361,11 +369,11 @@ msgstr ""
 "places concerned shared) or is settled by a play-off when a qualifying "
 "place is at stake."
 
-#: ../../source/annexe_conception.rst:115
+#: ../../source/annexe_conception.rst:116
 msgid "Tirage aléatoire par défaut"
 msgstr "Random draw by default"
 
-#: ../../source/annexe_conception.rst:116
+#: ../../source/annexe_conception.rst:117
 msgid ""
 "C'est la pratique du backgammon, et protéger les meilleurs ajoute un "
 "avantage structurel à des joueurs que le format favorise déjà, sur la "
@@ -377,19 +385,19 @@ msgstr ""
 "of a noisy rating. Seeding exists as an option (``seeding: \"rating\"``),"
 " disabled by default."
 
-#: ../../source/annexe_conception.rst:120
+#: ../../source/annexe_conception.rst:121
 msgid "Pas de finale à handicap"
 msgstr "No handicap final"
 
-#: ../../source/annexe_conception.rst:121
+#: ../../source/annexe_conception.rst:122
 msgid "Le format récompense le parcours ; il ne le corrige pas."
 msgstr "The format rewards the record; it does not correct it."
 
-#: ../../source/annexe_conception.rst:123
+#: ../../source/annexe_conception.rst:124
 msgid "Repêchage proposé d'un qualifié de poule retiré"
 msgstr "Proposed repechage of a withdrawn pool qualifier"
 
-#: ../../source/annexe_conception.rst:124
+#: ../../source/annexe_conception.rst:125
 msgid ""
 "Quand un qualifié se retire **avant le tirage** du tableau, le moteur "
 "propose sa place au suivant de sa poule (le joueur non qualifié et non "
@@ -413,11 +421,11 @@ msgstr ""
 "engine proposes each of them. **After the draw**, there is no more "
 "repechage: the withdrawn player loses their match by forfeit."
 
-#: ../../source/annexe_conception.rst:133
+#: ../../source/annexe_conception.rst:134
 msgid "Retraits classés sur le parcours"
 msgstr "Withdrawals ranked on record"
 
-#: ../../source/annexe_conception.rst:134
+#: ../../source/annexe_conception.rst:135
 msgid ""
 "Un joueur retiré est classé comme s'il avait été éliminé à l'instant du "
 "retrait (par ses victoires au suisse et en GSL, par la sortie atteinte en"
@@ -429,11 +437,11 @@ msgstr ""
 "bracket), tied with the eliminated players of the same level, with the "
 "note ``withdrawn``."
 
-#: ../../source/annexe_conception.rst:138
+#: ../../source/annexe_conception.rst:139
 msgid "Longueurs de match"
 msgstr "Match lengths"
 
-#: ../../source/annexe_conception.rst:139
+#: ../../source/annexe_conception.rst:140
 msgid ""
 "La répartition des longueurs entre les tours est presque neutre. Le "
 "moteur accepte une longueur par phase, une longueur de finale et une "
