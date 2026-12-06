@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nicomaque \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 00:18+0100\n"
+"POT-Creation-Date: 2026-12-06 01:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -305,7 +305,7 @@ msgstr "It does not require monotonicity."
 msgid "Champs utilisés par type"
 msgstr "Fields used by type"
 
-#: ../../source/journal.rst:165 ../../source/journal.rst:591
+#: ../../source/journal.rst:165 ../../source/journal.rst:596
 msgid "Kind"
 msgstr "Kind"
 
@@ -439,8 +439,8 @@ msgstr "``MatchID``"
 msgid "``result_withdrawn``"
 msgstr "``result_withdrawn``"
 
-#: ../../source/journal.rst:201 ../../source/journal.rst:553
-#: ../../source/journal.rst:834
+#: ../../source/journal.rst:201 ../../source/journal.rst:558
+#: ../../source/journal.rst:839
 msgid "``bye``"
 msgstr "``bye``"
 
@@ -448,7 +448,7 @@ msgstr "``bye``"
 msgid "``Phase``, ``ID``, ``Round``, ``Label``"
 msgstr "``Phase``, ``ID``, ``Round``, ``Label``"
 
-#: ../../source/journal.rst:203 ../../source/journal.rst:568
+#: ../../source/journal.rst:203 ../../source/journal.rst:573
 msgid "``bye_cancelled``"
 msgstr "``bye_cancelled``"
 
@@ -456,8 +456,8 @@ msgstr "``bye_cancelled``"
 msgid "``Phase``, ``ID``, ``Round``"
 msgstr "``Phase``, ``ID``, ``Round``"
 
-#: ../../source/journal.rst:205 ../../source/journal.rst:580
-#: ../../source/journal.rst:836
+#: ../../source/journal.rst:205 ../../source/journal.rst:585
+#: ../../source/journal.rst:841
 msgid "``draw``"
 msgstr "``draw``"
 
@@ -465,8 +465,8 @@ msgstr "``draw``"
 msgid "``Phase``, ``Section`` (barrage), ``Draw`` (obligatoire), ``Label``"
 msgstr "``Phase``, ``Section`` (play-off), ``Draw`` (required), ``Label``"
 
-#: ../../source/journal.rst:207 ../../source/journal.rst:607
-#: ../../source/journal.rst:840
+#: ../../source/journal.rst:207 ../../source/journal.rst:612
+#: ../../source/journal.rst:845
 msgid "``next_phase``"
 msgstr "``next_phase``"
 
@@ -475,7 +475,7 @@ msgstr "``next_phase``"
 msgid "—"
 msgstr "—"
 
-#: ../../source/journal.rst:209 ../../source/journal.rst:621
+#: ../../source/journal.rst:209 ../../source/journal.rst:626
 msgid "``side_phase_opened``"
 msgstr "``side_phase_opened``"
 
@@ -487,7 +487,7 @@ msgstr ""
 "``Phase`` (side phase), ``Draw.Groups[0]`` (its entrants), see "
 ":ref:`format_consolante`"
 
-#: ../../source/journal.rst:212 ../../source/journal.rst:633
+#: ../../source/journal.rst:212 ../../source/journal.rst:638
 msgid "``side_phase_waived``"
 msgstr "``side_phase_waived``"
 
@@ -499,8 +499,8 @@ msgstr ""
 "``Phase`` (side), optional ``Draw.Groups[0]`` (the entrants it would have"
 " had), see :ref:`format_consolante`"
 
-#: ../../source/journal.rst:215 ../../source/journal.rst:649
-#: ../../source/journal.rst:842
+#: ../../source/journal.rst:215 ../../source/journal.rst:654
+#: ../../source/journal.rst:847
 msgid "``repechage``"
 msgstr "``repechage``"
 
@@ -512,7 +512,7 @@ msgstr ""
 "``Phase`` (the pool phase), ``Section`` (the pool), ``A`` (the withdrawn "
 "qualifier), ``B`` (the repechaged player)"
 
-#: ../../source/journal.rst:218 ../../source/journal.rst:669
+#: ../../source/journal.rst:218 ../../source/journal.rst:674
 msgid "``length_changed``"
 msgstr "``length_changed``"
 
@@ -520,7 +520,7 @@ msgstr "``length_changed``"
 msgid "``Phase``, ``Length``"
 msgstr "``Phase``, ``Length``"
 
-#: ../../source/journal.rst:220 ../../source/journal.rst:684
+#: ../../source/journal.rst:220 ../../source/journal.rst:689
 msgid "``config_changed``"
 msgstr "``config_changed``"
 
@@ -528,11 +528,11 @@ msgstr "``config_changed``"
 msgid "``Config`` (obligatoire, la configuration **entière**), ``Version``"
 msgstr "``Config`` (required, the **entire** configuration), ``Version``"
 
-#: ../../source/journal.rst:222 ../../source/journal.rst:752
+#: ../../source/journal.rst:222 ../../source/journal.rst:757
 msgid "``reopened``"
 msgstr "``reopened``"
 
-#: ../../source/journal.rst:224 ../../source/journal.rst:764
+#: ../../source/journal.rst:224 ../../source/journal.rst:769
 msgid "``table_changed``"
 msgstr "``table_changed``"
 
@@ -540,12 +540,12 @@ msgstr "``table_changed``"
 msgid "``MatchID``, ``Table``"
 msgstr "``MatchID``, ``Table``"
 
-#: ../../source/journal.rst:226 ../../source/journal.rst:779
-#: ../../source/journal.rst:844
+#: ../../source/journal.rst:226 ../../source/journal.rst:784
+#: ../../source/journal.rst:849
 msgid "``finished``"
 msgstr "``finished``"
 
-#: ../../source/journal.rst:228 ../../source/journal.rst:790
+#: ../../source/journal.rst:228 ../../source/journal.rst:795
 msgid "``note``"
 msgstr "``note``"
 
@@ -964,7 +964,7 @@ msgstr ""
 "nothing. It is simply ignored by all computations (accounting, opponents "
 "met, graphs)."
 
-#: ../../source/journal.rst:546
+#: ../../source/journal.rst:549
 msgid ""
 "Le match redevient en cours, comme si rien n'avait été saisi ; un "
 "``result`` le termine de nouveau. Le refus est large parce que le moteur "
@@ -972,16 +972,22 @@ msgid ""
 "appariement suisse lit tout le classement) : le directeur annule d'abord "
 "ces matchs (``match_cancelled``), ou corrige le résultat "
 "(``result_corrected``), dont la réparation est proposée "
-"(:ref:`propositions`)."
+"(:ref:`propositions`). Un joueur retiré ne se réinscrit pas : qu'il soit "
+"parti après ce match (retrait différé, pris au résultat) ou depuis, le "
+"match ne peut pas redevenir en cours. Un résultat d'une phase latérale "
+"ouverte se retire comme un autre."
 msgstr ""
-"The match is running again, as if nothing had been entered; a "
-"``result`` finishes it again. The refusal is broad because the engine "
-"cannot always tell which later match depends on the result (a Swiss "
-"pairing reads the whole standings): the director first cancels those "
-"matches (``match_cancelled``), or corrects the result "
-"(``result_corrected``), whose repair is proposed (:ref:`propositions`)."
+"The match is running again, as if nothing had been entered; a ``result`` "
+"finishes it again. The refusal is broad because the engine cannot always "
+"tell which later match depends on the result (a Swiss pairing reads the "
+"whole standings): the director first cancels those matches "
+"(``match_cancelled``), or corrects the result (``result_corrected``), "
+"whose repair is proposed (:ref:`propositions`). A withdrawn player is "
+"never re-registered: whether he left after this match (deferred "
+"withdrawal, taken at the result) or since, the match cannot run again. A "
+"result of an open side phase is withdrawn like any other."
 
-#: ../../source/journal.rst:563
+#: ../../source/journal.rst:568
 msgid ""
 "Un bye ne compte ni victoire ni défaite. Il **appartient à sa ronde** : "
 "le confirmer seul ne clôt pas la ronde, ses matchs restent proposés. Il "
@@ -993,7 +999,7 @@ msgstr ""
 "proposed. It is remembered to avoid giving two to the same player (see "
 ":ref:`format_suisse`)."
 
-#: ../../source/journal.rst:570
+#: ../../source/journal.rst:575
 msgid ""
 "Le retrait d'une exemption posée par erreur dans une phase à appariement "
 "manuel (``ManualByeCancelledEvent``, voir :ref:`format_manuel`)."
@@ -1001,37 +1007,37 @@ msgstr ""
 "The removal of a bye placed by mistake in a manual pairing phase "
 "(``ManualByeCancelledEvent``, see :ref:`format_manuel`)."
 
-#: ../../source/journal.rst:588
+#: ../../source/journal.rst:593
 msgid "``applyDraw`` dispatche selon le format (voir :ref:`formats`) :"
 msgstr "``applyDraw`` dispatches according to the format (see :ref:`formats`):"
 
-#: ../../source/journal.rst:591
+#: ../../source/journal.rst:596
 msgid "Traitement"
 msgstr "Processing"
 
-#: ../../source/journal.rst:593
+#: ../../source/journal.rst:598
 msgid "``bracket``, ``lives_bracket``"
 msgstr "``bracket``, ``lives_bracket``"
 
-#: ../../source/journal.rst:593
+#: ../../source/journal.rst:598
 msgid ""
 "vérifie que ``len(Slots)`` est une puissance de 2 ≥ 2, puis "
 "``buildBracket``"
 msgstr "checks that ``len(Slots)`` is a power of 2 ≥ 2, then ``buildBracket``"
 
-#: ../../source/journal.rst:596
+#: ../../source/journal.rst:601
 msgid "``gsl``"
 msgstr "``gsl``"
 
-#: ../../source/journal.rst:596
+#: ../../source/journal.rst:601
 msgid "``applyGSLDraw`` : nouveau bloc de groupes"
 msgstr "``applyGSLDraw``: new block of groups"
 
-#: ../../source/journal.rst:598
+#: ../../source/journal.rst:603
 msgid "``round_robin``"
 msgstr "``round_robin``"
 
-#: ../../source/journal.rst:598
+#: ../../source/journal.rst:603
 msgid ""
 "``applyRRDraw`` : poules ``poule:A``, ``poule:B``… à partir de ``Groups``"
 " (``Section`` vide), ou barrage (``Section =`` ``\"barrage:<lettre>\"``, "
@@ -1041,19 +1047,19 @@ msgstr ""
 "``Section``), or play-off (``Section =`` ``\"barrage:<lettre>\"``, a "
 "single group in ``Groups``, existing pool ``poule:<lettre>``)"
 
-#: ../../source/journal.rst:603
+#: ../../source/journal.rst:608
 msgid "autre"
 msgstr "other"
 
-#: ../../source/journal.rst:603
+#: ../../source/journal.rst:608
 msgid "erreur « la phase n'a pas de tirage »"
 msgstr "error \"the phase has no draw\""
 
-#: ../../source/journal.rst:630
+#: ../../source/journal.rst:635
 msgid "``State.Current`` ne change pas."
 msgstr "``State.Current`` does not change."
 
-#: ../../source/journal.rst:645
+#: ../../source/journal.rst:650
 msgid ""
 "La phase ne propose plus rien et ne retient plus la clôture ; "
 "``side_phase_opened`` et ``match_started`` la refusent."
@@ -1061,7 +1067,7 @@ msgstr ""
 "The phase proposes nothing more and no longer holds the closing; "
 "``side_phase_opened`` and ``match_started`` refuse it."
 
-#: ../../source/journal.rst:664
+#: ../../source/journal.rst:669
 msgid ""
 "B n'est pas forcément le joueur proposé : le TD peut choisir un autre "
 "joueur non qualifié de la poule (entre ex æquo, typiquement). Sans "
@@ -1075,7 +1081,7 @@ msgstr ""
 "the next bracket; a journal without ``repechage`` therefore replays "
 "identically."
 
-#: ../../source/journal.rst:676
+#: ../../source/journal.rst:681
 msgid ""
 "Change la longueur des **matchs futurs** de la phase. Les matchs déjà "
 "lancés gardent leur longueur ; les ``GMatch`` déjà construits (tableau "
@@ -1094,7 +1100,7 @@ msgstr ""
 "GSL blocks). ``config_changed`` can also change a length; "
 "``length_changed`` is still read for existing journals."
 
-#: ../../source/journal.rst:694
+#: ../../source/journal.rst:699
 msgid ""
 "L'événement porte la configuration **entière**, et non le champ à changer"
 " : ce qui est écrit dans le journal est le résultat, pas l'instruction "
@@ -1106,11 +1112,11 @@ msgstr ""
 " to it — the same choice as for ``draw``. A journal can then be read back"
 " without knowing the rule for composing successive adjustments."
 
-#: ../../source/journal.rst:698
+#: ../../source/journal.rst:703
 msgid "``acceptConfig`` refuse trois choses, et seulement trois :"
 msgstr "``acceptConfig`` refuses three things, and only three:"
 
-#: ../../source/journal.rst:700
+#: ../../source/journal.rst:705
 msgid ""
 "une configuration qui a **moins de phases** que le tournoi n'en a "
 "ouvertes (une phase ouverte ne se retire pas) ;"
@@ -1118,7 +1124,7 @@ msgstr ""
 "a configuration that has **fewer phases** than the tournament has opened "
 "(an open phase cannot be removed);"
 
-#: ../../source/journal.rst:702
+#: ../../source/journal.rst:707
 msgid ""
 "un changement de ``Kind`` sur une phase **terminée** (indice < "
 "``Current``), **tirée** ou **commencée** (raison testée dans cet ordre) ;"
@@ -1126,7 +1132,7 @@ msgstr ""
 "a change of ``Kind`` on a phase that is **finished** (index < "
 "``Current``), **drawn** or **started** (reason tested in that order);"
 
-#: ../../source/journal.rst:704
+#: ../../source/journal.rst:709
 msgid ""
 "sur un tableau (``bracket``, ``lives_bracket``) **déjà tiré**, un "
 "changement de l'une des options qui ne servent qu'à construire le graphe "
@@ -1143,7 +1149,7 @@ msgstr ""
 "bracket would be accepted, written to the configuration, and have no "
 "effect."
 
-#: ../../source/journal.rst:710
+#: ../../source/journal.rst:715
 msgid ""
 "Le refus est un ``*ConfigRefusal``, qui nomme la phase, le champ et la "
 "raison par des codes :"
@@ -1151,7 +1157,7 @@ msgstr ""
 "The refusal is a ``*ConfigRefusal``, which names the phase, the field and"
 " the reason by codes:"
 
-#: ../../source/journal.rst:725
+#: ../../source/journal.rst:730
 msgid ""
 "``Error()`` en donne le rendu français (console, démo) ; un hôte "
 "multilingue traduit les codes."
@@ -1159,7 +1165,7 @@ msgstr ""
 "``Error()`` gives its French rendering (console, demo); a multilingual "
 "host translates the codes."
 
-#: ../../source/journal.rst:727
+#: ../../source/journal.rst:732
 msgid ""
 "**Journaux anciens.** Le troisième refus n'existe qu'à partir de la "
 "**version 2** du journal. Un ``config_changed`` de version 0 ou 1 qui "
@@ -1173,7 +1179,7 @@ msgstr ""
 "and replays that way: ``acceptConfig`` receives the event's version and "
 "applies the draw lock only from 2 on."
 
-#: ../../source/journal.rst:736
+#: ../../source/journal.rst:741
 msgid ""
 "``CheckConfig`` est la **prévisualisation** : ``Validate`` puis "
 "``acceptConfig`` sur une copie, aux règles de la version courante, sans "
@@ -1185,7 +1191,7 @@ msgstr ""
 "is what a settings form calls to grey out or explain a field before "
 "writing the event."
 
-#: ../../source/journal.rst:740
+#: ../../source/journal.rst:745
 msgid ""
 "Tout le reste est accepté, y compris ce que le moteur ne peut pas juger :"
 " la bascule (``target``), les longueurs à venir, les tables, les pauses, "
@@ -1195,7 +1201,7 @@ msgstr ""
 "switch-over (``target``), future lengths, tables, breaks, the prize "
 "distribution, and a phase **added after** the current phase."
 
-#: ../../source/journal.rst:744
+#: ../../source/journal.rst:749
 msgid ""
 "``setConfig`` répercute la nouvelle configuration sur les ``PhaseState`` "
 "déjà ouverts. La longueur courante d'une phase (``PhaseState.Length``) ne"
@@ -1215,7 +1221,7 @@ msgstr ""
 "takes that of the configuration and its entrants' lives are recomputed "
 "(``livesFor``: ``Lives`` for a Swiss, 2 for a GSL, 1 otherwise)."
 
-#: ../../source/journal.rst:759
+#: ../../source/journal.rst:764
 msgid ""
 "Rouvre un tournoi clos, parce qu'un résultat était faux. Le classement "
 "final figé est effacé et sera recalculé à la clôture suivante ; le "
@@ -1227,7 +1233,7 @@ msgstr ""
 "journal, for its part, keeps everything — the closing, the reopening, the"
 " correction and the new closing are four events."
 
-#: ../../source/journal.rst:772
+#: ../../source/journal.rst:777
 msgid ""
 "Le déplacement est **toujours accepté**, y compris vers une table qui "
 "porte déjà un match en cours : le moteur avertit, il ne bloque pas. "
@@ -1245,7 +1251,7 @@ msgstr ""
 "need it most — a broken board, fourteen tables out of fourteen occupied, "
 "two players finishing on the corner of a table while they wait."
 
-#: ../../source/journal.rst:786
+#: ../../source/journal.rst:791
 msgid ""
 "Le classement est **figé** dans ``Final``. ``StandingsCSV`` et les "
 "fonctions de rendu utilisent ``Final`` s'il existe, sinon recalculent "
@@ -1255,7 +1261,7 @@ msgstr ""
 "rendering functions use ``Final`` if it exists, otherwise they recompute "
 "``Ranking()``."
 
-#: ../../source/journal.rst:792
+#: ../../source/journal.rst:797
 msgid ""
 "Sans effet, sinon l'incrément de ``NEvents`` (ce qui décale le générateur"
 " aléatoire — une note change donc le prochain tirage : c'est sans "
@@ -1265,11 +1271,11 @@ msgstr ""
 "random generator — a note therefore changes the next draw: this has no "
 "consequence for validity, but is worth knowing)."
 
-#: ../../source/journal.rst:796
+#: ../../source/journal.rst:801
 msgid "Construction d'événements"
 msgstr "Building events"
 
-#: ../../source/journal.rst:824
+#: ../../source/journal.rst:829
 #, no-python-brace-format
 msgid ""
 "``EventFromAction`` traduit une action confirmée en événement. Base "
@@ -1280,19 +1286,19 @@ msgstr ""
 "base: ``Event{Version: JournalVersion, Time: now, Phase: a.Phase, "
 "Section: a.Section, Label: a.Label, Round: a.Round, Key: a.Key}``, then:"
 
-#: ../../source/journal.rst:829
+#: ../../source/journal.rst:834
 msgid "Action"
 msgstr "Action"
 
-#: ../../source/journal.rst:829
+#: ../../source/journal.rst:834
 msgid "Événement produit"
 msgstr "Resulting event"
 
-#: ../../source/journal.rst:831
+#: ../../source/journal.rst:836
 msgid "``start_match``"
 msgstr "``start_match``"
 
-#: ../../source/journal.rst:831
+#: ../../source/journal.rst:836
 msgid ""
 "``match_started`` avec ``MatchID = s.nextMatchID()``, ``A``, ``B``, "
 "``Length``, ``Table``"
@@ -1300,41 +1306,41 @@ msgstr ""
 "``match_started`` with ``MatchID = s.nextMatchID()``, ``A``, ``B``, "
 "``Length``, ``Table``"
 
-#: ../../source/journal.rst:834
+#: ../../source/journal.rst:839
 msgid "``bye`` avec ``ID = a.A``"
 msgstr "``bye`` with ``ID = a.A``"
 
-#: ../../source/journal.rst:836
+#: ../../source/journal.rst:841
 msgid "``draw`` avec ``Draw = a.Draw``"
 msgstr "``draw`` with ``Draw = a.Draw``"
 
-#: ../../source/journal.rst:838
+#: ../../source/journal.rst:843
 msgid "``cancel_match``"
 msgstr "``cancel_match``"
 
-#: ../../source/journal.rst:838
+#: ../../source/journal.rst:843
 msgid "``match_cancelled`` avec ``MatchID = a.Match``"
 msgstr "``match_cancelled`` with ``MatchID = a.Match``"
 
-#: ../../source/journal.rst:842
+#: ../../source/journal.rst:847
 msgid "``repechage`` avec ``A = a.A`` (le retiré), ``B = a.B`` (le repêché)"
 msgstr ""
 "``repechage`` with ``A = a.A`` (the withdrawn player), ``B = a.B`` (the "
 "repechaged player)"
 
-#: ../../source/journal.rst:844
+#: ../../source/journal.rst:849
 msgid "``finish``"
 msgstr "``finish``"
 
-#: ../../source/journal.rst:846
+#: ../../source/journal.rst:851
 msgid "autre (``wait``)"
 msgstr "other (``wait``)"
 
-#: ../../source/journal.rst:846
+#: ../../source/journal.rst:851
 msgid "erreur « action sans événement associé »"
 msgstr "error \"action without an associated event\""
 
-#: ../../source/journal.rst:849
+#: ../../source/journal.rst:854
 msgid ""
 "**Attention** : l'identifiant de match est attribué au moment de l'appel."
 " Si le TD confirme plusieurs actions ``start_match`` d'un même lot, il "
@@ -1348,7 +1354,7 @@ msgstr ""
 "order**, otherwise two matches would receive the same identifier and the "
 "second ``Apply`` would fail."
 
-#: ../../source/journal.rst:854
+#: ../../source/journal.rst:859
 #, no-python-brace-format
 msgid ""
 "``ResultEvent`` construit ``{Version, Kind: result, MatchID, Winner, "
@@ -1362,14 +1368,14 @@ msgstr ""
 " ScoreB, Time}``. ``ForfeitEvent`` is the same event with ``Forfeit = "
 "true`` and no score; ``CorrectionEvent`` has the fields of "
 "``ResultEvent`` with ``Kind = result_corrected``. ``WithdrawalEvent`` "
-"builds ``{Version, Kind: result_withdrawn, MatchID, Time}``. ``WithNote`` "
-"attaches a remark (``Text``) to a result event."
+"builds ``{Version, Kind: result_withdrawn, MatchID, Time}``. ``WithNote``"
+" attaches a remark (``Text``) to a result event."
 
-#: ../../source/journal.rst:861
+#: ../../source/journal.rst:866
 msgid "Boucle d'intégration côté hôte"
 msgstr "Host-side integration loop"
 
-#: ../../source/journal.rst:886
+#: ../../source/journal.rst:891
 msgid ""
 "``func (s *State) Step(evs ...Event) ([]Action, error)`` applique une "
 "suite d'événements puis renvoie ``Propose()`` (il s'arrête à la première "
@@ -1381,7 +1387,7 @@ msgstr ""
 "error); it is a shortcut, not a primitive. The complete integration is "
 "described in :ref:`integration`."
 
-#: ../../source/journal.rst:890
+#: ../../source/journal.rst:895
 msgid ""
 "**Règle d'or de l'hôte** : un événement n'est ajouté au journal que si "
 "``Apply`` a réussi. Un ``Apply`` en échec laisse l'état inchangé pour les"
@@ -1397,15 +1403,14 @@ msgstr ""
 "slot: the player is already registered when ``takeSlot`` fails), the host"
 " must start again from a ``Replay``."
 
-#: ../../source/journal.rst:897
+#: ../../source/journal.rst:902
 msgid "Exemple de journal"
 msgstr "Journal example"
 
-#: ../../source/journal.rst:899
+#: ../../source/journal.rst:904
 msgid ""
 "Extrait d'un journal produit par ``tournoi-demo -format suisse_tableau`` "
 "(champs ``config`` et horodatages abrégés) :"
 msgstr ""
 "Extract of a journal produced by ``tournoi-demo -format suisse_tableau`` "
 "(``config`` fields and timestamps abridged):"
-

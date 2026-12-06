@@ -535,11 +535,14 @@ ignoré par tous les calculs (comptabilité, adversaires rencontrés, graphes).
    m := s.Matches[MatchID] ; si absent → erreur
    si m.Status ≠ Finished → erreur « sans résultat à retirer »
    si le tournoi est clos → erreur (``reopened`` d'abord)
-   si m.Phase ≠ phase courante → erreur « phase close »
-   si un match non annulé a pu lire ce résultat → erreur, qui le nomme :
-        un match d'une phase ultérieure,
-        un match d'une ronde suisse ultérieure de la même phase,
-        un match d'un des deux joueurs lancé après m
+   si m est d'une phase principale ≠ phase courante → erreur « phase close »
+   si m est d'une phase latérale non ouverte ou abandonnée → erreur « phase latérale close »
+   si un des deux joueurs est retiré (Withdrawn) → erreur
+   si quelque chose a pu lire ce résultat → erreur, qui le nomme :
+        un match non annulé d'une ronde suisse ultérieure de la même phase,
+        un match non annulé d'un des deux joueurs lancé après m,
+        une exemption d'une ronde suisse ultérieure de la même phase,
+        une phase latérale ouverte ou abandonnée dont la ronde source est celle de m
    m.Status = Running ; m.Winner, m.ScoreA, m.ScoreB, m.Forfeit, m.End remis à zéro
    avant := aliveInSwiss() ; recompute() ; noteRevived(avant)
 
@@ -547,7 +550,9 @@ Le match redevient en cours, comme si rien n'avait été saisi ; un ``result`` l
 nouveau. Le refus est large parce que le moteur ne sait pas toujours dire quel match suivant
 dépend du résultat (un appariement suisse lit tout le classement) : le directeur annule d'abord
 ces matchs (``match_cancelled``), ou corrige le résultat (``result_corrected``), dont la
-réparation est proposée (:ref:`propositions`).
+réparation est proposée (:ref:`propositions`). Un joueur retiré ne se réinscrit pas : qu'il soit
+parti après ce match (retrait différé, pris au résultat) ou depuis, le match ne peut pas redevenir
+en cours. Un résultat d'une phase latérale ouverte se retire comme un autre.
 
 ``bye``
 ~~~~~~~

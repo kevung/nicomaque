@@ -298,12 +298,12 @@ func CancelEvent(id MatchID, now time.Time) Event {
 	return Event{Version: JournalVersion, Kind: EvMatchCancelled, Time: now, MatchID: id}
 }
 
-// LengthChangedEvent : nouvelle longueur pour les matchs à venir d'une phase.
 // WithdrawalEvent retire le résultat saisi d'un match terminé, qui redevient en cours.
 func WithdrawalEvent(id MatchID, now time.Time) Event {
 	return Event{Version: JournalVersion, Kind: EvResultWithdrawn, Time: now, MatchID: id}
 }
 
+// LengthChangedEvent : nouvelle longueur pour les matchs à venir d'une phase.
 func LengthChangedEvent(phase, length int, now time.Time) Event {
 	return Event{Version: JournalVersion, Kind: EvLengthChanged, Time: now, Phase: phase, Length: length}
 }
