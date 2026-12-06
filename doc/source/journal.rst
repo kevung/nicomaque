@@ -538,7 +538,8 @@ ignoré par tous les calculs (comptabilité, adversaires rencontrés, graphes).
         tournoi clos → tournament_closed
         phase du match close (passage fait, ou consolante abandonnée) → phase_closed
         m.A ou m.B retiré du tournoi → player_withdrawn
-        m.A ou m.B dans un autre match en cours → player_busy
+        m.A ou m.B dans un autre match en cours → player_busy, sauf un match de graphe
+          dont la place descend de celle de m (signalé, annulation proposée)
    m.Status = Running ; m.Winner = "" ; m.ScoreA = m.ScoreB = 0 ; m.Forfeit = false ; m.End = zéro
    avant := aliveInSwiss() ; recompute() ; noteRevived(avant)
 
