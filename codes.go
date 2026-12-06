@@ -140,6 +140,11 @@ const (
 	// WarnBracketWrongPlayers : un match de graphe a été joué par d'autres joueurs que ceux
 	// que la place attendait (typiquement après la correction d'un résultat antérieur).
 	WarnBracketWrongPlayers WarningCode = "bracket_wrong_players"
+	// WarnBracketSourceUnplayed : un match de graphe a été lancé alors qu'un match qui
+	// l'alimente n'a plus de résultat (résultat retiré, match annulé) : la place ne sait plus
+	// qui doit la jouer. ExpectedA/ExpectedB portent ce qu'elle sait encore (vide sinon).
+	// L'annulation en série est proposée, comme pour bracket_wrong_players.
+	WarnBracketSourceUnplayed WarningCode = "bracket_source_unplayed"
 	// WarnScoreOverLength : un score dépasse la longueur annoncée du match.
 	WarnScoreOverLength WarningCode = "score_over_length"
 	// WarnEndsInBreak : la fin attendue d'un match proposé tombe dans une pause.

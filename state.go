@@ -384,6 +384,21 @@ func (s *State) Apply(ev Event) error {
 		if s.Withdrawn[m.A] || s.Withdrawn[m.B] {
 			s.recompute() // un retrait différé vient de prendre effet
 		}
+	case EvResultWithdrawn:
+		m, ok := s.Matches[ev.MatchID]
+		if !ok {
+			return fmt.Errorf("match %s inconnu", ev.MatchID)
+		}
+		if m.Status != Finished {
+			return fmt.Errorf("match %s : aucun résultat à retirer", ev.MatchID)
+		}
+		if err := s.withdrawalRefusal(m); err != nil {
+			return err
+		}
+		m.Status, m.Winner, m.ScoreA, m.ScoreB, m.Forfeit, m.End = Running, "", 0, 0, false, time.Time{}
+		avant := s.aliveInSwiss()
+		s.recompute()
+		s.noteRevived(avant)
 	case EvMatchCancelled:
 		m, ok := s.Matches[ev.MatchID]
 		if !ok {
@@ -719,14 +734,16 @@ func (s *State) check() []Warning {
 				if m == nil || m.Status == Cancelled {
 					continue
 				}
-				if g.Players[0] == "" || g.Players[1] == "" {
-					continue
-				}
-				if (g.Players[0] == m.A && g.Players[1] == m.B) || (g.Players[0] == m.B && g.Players[1] == m.A) {
+				if !placeOffKey(g, m) {
 					continue
 				}
 				if parMatch == nil {
 					parMatch = map[MatchID]Warning{}
+				}
+				if g.Players[0] == "" || g.Players[1] == "" {
+					parMatch[m.ID] = Warning{Code: WarnBracketSourceUnplayed, Match: m.ID, Section: m.Section, Label: m.Label,
+						A: m.A, B: m.B, ExpectedA: g.Players[0], ExpectedB: g.Players[1]}
+					continue
 				}
 				parMatch[m.ID] = Warning{Code: WarnBracketWrongPlayers, Match: m.ID, Section: m.Section, Label: m.Label,
 					A: m.A, B: m.B, ExpectedA: g.Players[0], ExpectedB: g.Players[1]}

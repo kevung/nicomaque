@@ -94,6 +94,7 @@ Fonctions et méthodes
    func ForfeitEvent(id MatchID, winner PlayerID, now time.Time) Event
    func CorrectionEvent(id MatchID, winner PlayerID, scoreA, scoreB int, now time.Time) Event
    func CancelEvent(id MatchID, now time.Time) Event
+   func ResultWithdrawnEvent(id MatchID, now time.Time) Event
    func TableChangedEvent(id MatchID, table int, now time.Time) Event
    func LengthChangedEvent(phase, length int, now time.Time) Event
    func ConfigChangedEvent(cfg Config, now time.Time) Event // la configuration ENTIÈRE

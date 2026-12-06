@@ -172,7 +172,8 @@ réparation comme des propositions ORDINAIRES, en tête de liste :
 
 ::
 
-   1. les places dont le match (non annulé) n'a pas été joué par les deux joueurs que la place attendait
+   1. les places dont le match (non annulé) n'a pas été joué par les deux joueurs que la place attendait,
+      ou a été lancé alors qu'une de ses places n'est plus connue (result_withdrawn, match_cancelled)
    2. + tout ce qui en descend (point fixe sur les Src, sections traversées comprises)
    3. → une action cancel_match par place (Section, Key, Label, Match, A, B),
         triées par indice de section décroissant, puis par indice de match décroissant

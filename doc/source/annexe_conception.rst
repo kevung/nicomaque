@@ -23,6 +23,7 @@ Le journal n'est jamais modifié
    ======================================== ===============================
    mauvais vainqueur saisi                  ``result_corrected``
    match lancé par erreur                   ``match_cancelled``
+   résultat saisi par erreur                ``result_withdrawn``
    joueur qui abandonne                     ``player_withdrawn``
    fiche de joueur erronée                  ``player_updated``
    joueur absent pour un temps              ``player_unavailable``,

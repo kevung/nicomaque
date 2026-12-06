@@ -42,14 +42,8 @@ func (s *State) proposeRepair(ph *PhaseState) []Action {
 	for si, sec := range ph.Sections {
 		for i := range sec.Matches {
 			g := &sec.Matches[i]
-			if g.MatchID == "" || g.Players[0] == "" || g.Players[1] == "" {
-				continue
-			}
 			m := s.matchOf(g)
-			if m == nil {
-				continue
-			}
-			if (g.Players[0] == m.A && g.Players[1] == m.B) || (g.Players[0] == m.B && g.Players[1] == m.A) {
+			if m == nil || !placeOffKey(g, m) {
 				continue
 			}
 			if touchée == nil {
@@ -61,42 +55,8 @@ func (s *State) proposeRepair(ph *PhaseState) []Action {
 	if len(touchée) == 0 {
 		return nil
 	}
-	index := map[string]int{}
-	for i, sec := range ph.Sections {
-		index[sec.Name] = i
-	}
 	// 2. Tout ce qui en descend l'est aussi : un vainqueur faux fait un match suivant faux.
-	//    Point fixe, comme resolve : les sources peuvent traverser les sections (les perdants du
-	//    principal alimentent la consolante).
-	for changé := true; changé; {
-		changé = false
-		for si, sec := range ph.Sections {
-			for i := range sec.Matches {
-				p := place{si, i}
-				if touchée[p] {
-					continue
-				}
-				for _, src := range sec.Matches[i].Src {
-					if src.Player != "" || src.From < 0 {
-						continue
-					}
-					amont := place{si, src.From}
-					if src.Section != "" {
-						j, ok := index[src.Section]
-						if !ok {
-							continue
-						}
-						amont = place{j, src.From}
-					}
-					if touchée[amont] {
-						touchée[p] = true
-						changé = true
-						break
-					}
-				}
-			}
-		}
-	}
+	descend(ph, touchée)
 	// 3. Les annulations, du plus profond au moins profond.
 	var places []place
 	for p := range touchée {
@@ -147,6 +107,16 @@ func (s *State) proposeSwissRepair(ph *PhaseState) []Action {
 	return acts
 }
 
+// placeOffKey dit si le match lancé à une place ne s'y accorde plus : joué par d'autres joueurs
+// que ceux qu'elle attend, ou par des joueurs qu'elle ne connaît pas encore — un match qui
+// l'alimente a perdu son résultat (retrait, annulation) après qu'elle a été jouée.
+func placeOffKey(g *GMatch, m *Match) bool {
+	if g.Players[0] == "" || g.Players[1] == "" {
+		return true
+	}
+	return !((g.Players[0] == m.A && g.Players[1] == m.B) || (g.Players[0] == m.B && g.Players[1] == m.A))
+}
+
 // matchOf : le match joué à cette place, s'il en existe un qui compte encore.
 func (s *State) matchOf(g *GMatch) *Match {
 	if g.MatchID == "" {
@@ -157,4 +127,120 @@ func (s *State) matchOf(g *GMatch) *Match {
 		return nil
 	}
 	return m
+}
+
+// WithdrawalRefusal : le retrait du résultat de Match est refusé, parce que l'état qui en
+// sortirait ne se répare pas par des annulations (Reason : RefusalTournamentClosed,
+// RefusalPhaseClosed, RefusalPlayerBusy, RefusalPlayerWithdrawn ; Player pour les deux
+// derniers). Seul le graphe d'une phase ouverte se répare, match suivant en cours compris :
+// bracket_source_unplayed et l'annulation en série.
+type WithdrawalRefusal struct {
+	Match  MatchID  `json:"match"`
+	Reason string   `json:"reason"`
+	Phase  int      `json:"phase"`
+	Player PlayerID `json:"player,omitempty"`
+}
+
+// Raisons d'un WithdrawalRefusal.
+const (
+	RefusalTournamentClosed = "tournament_closed" // le classement final est figé
+	RefusalPhaseClosed      = "phase_closed"      // la phase suivante a pris ses entrants
+	RefusalPlayerBusy       = "player_busy"       // un joueur du match en joue un autre, hors de ce que le résultat alimente
+	RefusalPlayerWithdrawn  = "player_withdrawn"  // un joueur du match a quitté le tournoi
+)
+
+// withdrawalRefusal dit si le résultat de m peut être retiré. Un tournoi clos garderait un
+// classement final périmé ; une phase close a déjà transmis ses qualifiés ; un joueur en
+// match ailleurs se retrouverait dans deux matchs en cours — sauf dans un match de graphe que
+// ce résultat alimente, dont l'annulation est proposée ; un joueur retiré ne rejoue pas.
+func (s *State) withdrawalRefusal(m *Match) error {
+	refus := func(reason string, p PlayerID) error {
+		return &WithdrawalRefusal{Match: m.ID, Reason: reason, Phase: m.Phase, Player: p}
+	}
+	if s.Finished {
+		return refus(RefusalTournamentClosed, "")
+	}
+	if ph := s.phaseOf(m.Phase); ph != nil && (ph.Done || ph.Waived) {
+		return refus(RefusalPhaseClosed, "")
+	}
+	for _, p := range []PlayerID{m.A, m.B} {
+		if s.Withdrawn[p] {
+			return refus(RefusalPlayerWithdrawn, p)
+		}
+		for _, id := range s.MatchOrder {
+			r := s.Matches[id]
+			if r.Status == Running && r.ID != m.ID && r.Has(p) && !s.fedBy(m, r) {
+				return refus(RefusalPlayerBusy, p)
+			}
+		}
+	}
+	return nil
+}
+
+// descend ajoute à touchée toutes les places qui en descendent. Point fixe, comme resolve : les
+// sources peuvent traverser les sections (les perdants du principal alimentent la consolante).
+func descend(ph *PhaseState, touchée map[place]bool) {
+	index := map[string]int{}
+	for i, sec := range ph.Sections {
+		index[sec.Name] = i
+	}
+	for changé := true; changé; {
+		changé = false
+		for si, sec := range ph.Sections {
+			for i := range sec.Matches {
+				p := place{si, i}
+				if touchée[p] {
+					continue
+				}
+				for _, src := range sec.Matches[i].Src {
+					if src.Player != "" || src.From < 0 {
+						continue
+					}
+					amont := place{si, src.From}
+					if src.Section != "" {
+						j, ok := index[src.Section]
+						if !ok {
+							continue
+						}
+						amont = place{j, src.From}
+					}
+					if touchée[amont] {
+						touchée[p] = true
+						changé = true
+						break
+					}
+				}
+			}
+		}
+	}
+}
+
+// fedBy dit si le match r occupe une place de graphe qui descend de celle de m : son joueur y
+// est parce que m a été joué. Un tel match se répare (bracket_source_unplayed, annulation en
+// série) ; tout autre match en cours d'un joueur de m rend le retrait irréparable.
+func (s *State) fedBy(m, r *Match) bool {
+	if m.Phase != r.Phase {
+		return false
+	}
+	ph := s.phaseOf(m.Phase)
+	if ph == nil {
+		return false
+	}
+	de, vers := place{-1, -1}, place{-1, -1}
+	for si, sec := range ph.Sections {
+		for i := range sec.Matches {
+			switch sec.Matches[i].MatchID {
+			case m.ID:
+				de = place{si, i}
+			case r.ID:
+				vers = place{si, i}
+			}
+		}
+	}
+	if de.sec < 0 || vers.sec < 0 {
+		return false
+	}
+	touchée := map[place]bool{de: true}
+	descend(ph, touchée)
+	return touchée[vers]
 }

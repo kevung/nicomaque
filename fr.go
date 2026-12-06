@@ -287,6 +287,9 @@ func (w Warning) String() string {
 	case WarnBracketWrongPlayers:
 		return fmt.Sprintf("match %s (%s %s) : joueurs %s/%s mais le tableau attend %s/%s",
 			w.Match, sectionName(w.Section), w.Label.String(), w.A, w.B, w.ExpectedA, w.ExpectedB)
+	case WarnBracketSourceUnplayed:
+		return fmt.Sprintf("match %s (%s %s) : joueurs %s/%s lancés avant qu'un match qui les désigne ait un résultat",
+			w.Match, sectionName(w.Section), w.Label.String(), w.A, w.B)
 	case WarnScoreOverLength:
 		return fmt.Sprintf("match %s : score %d-%d au-delà de la longueur %d", w.Match, w.ScoreA, w.ScoreB, w.Length)
 	case WarnEndsInBreak:
@@ -341,4 +344,18 @@ func PhaseName(p PhaseConfig) string {
 		return "Poules"
 	}
 	return p.Kind
+}
+
+func (r *WithdrawalRefusal) Error() string {
+	switch r.Reason {
+	case RefusalTournamentClosed:
+		return fmt.Sprintf("match %s : le tournoi est clos, son résultat ne se retire plus (rouvrez-le d'abord)", r.Match)
+	case RefusalPhaseClosed:
+		return fmt.Sprintf("match %s : la phase %d est close, son résultat ne se retire plus", r.Match, r.Phase)
+	case RefusalPlayerBusy:
+		return fmt.Sprintf("match %s : %s joue un autre match, le résultat ne se retire pas tant qu'il est en cours", r.Match, r.Player)
+	case RefusalPlayerWithdrawn:
+		return fmt.Sprintf("match %s : %s a quitté le tournoi, le résultat ne se retire pas", r.Match, r.Player)
+	}
+	return fmt.Sprintf("match %s : retrait du résultat refusé (%s)", r.Match, r.Reason)
 }
