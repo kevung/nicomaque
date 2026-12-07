@@ -392,7 +392,7 @@ func (s *State) Apply(ev Event) error {
 		if m.Status != Finished {
 			return fmt.Errorf("match %s : aucun résultat à retirer", ev.MatchID)
 		}
-		if err := s.withdrawalRefusal(m); err != nil {
+		if err := s.withdrawalRefusal(m, ev.Version); err != nil {
 			return err
 		}
 		m.Status, m.Winner, m.ScoreA, m.ScoreB, m.Forfeit, m.End = Running, "", 0, 0, false, time.Time{}

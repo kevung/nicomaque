@@ -10,13 +10,20 @@ import (
 	"github.com/kevung/nicomaque/sim"
 )
 
-// TestRetraitResultatTableau : retirer le résultat d'un quart déjà suivi d'une demi-finale rend
-// le quart en cours, signale la demi lancée sans source et en propose l'annulation.
-func TestRetraitResultatTableau(t *testing.T) {
+// v3 : l'événement tel qu'un journal de version 3 l'a écrit, sous la règle de retrait d'alors.
+func v3(ev tournoi.Event) tournoi.Event {
+	ev.Version = 3
+	return ev
+}
+
+// TestRetraitResultatTableauV3 : un retrait de version 3, écrit quand un quart déjà suivi d'une
+// demi-finale se retirait, se rejoue ainsi : le quart redevient en cours, la demi lancée sans
+// source est signalée et son annulation proposée.
+func TestRetraitResultatTableauV3(t *testing.T) {
 	st, now := tableauDe8(t, 2)
 	q := matchsPar(st, tournoi.LabelQuarterFinal)[0]
 	now = now.Add(time.Hour)
-	if err := st.Apply(tournoi.ResultWithdrawnEvent(q.ID, now)); err != nil {
+	if err := st.Apply(v3(tournoi.ResultWithdrawnEvent(q.ID, now))); err != nil {
 		t.Fatal(err)
 	}
 	if q.Status != tournoi.Running || q.Winner != "" || q.ScoreA != 0 || !q.End.IsZero() {
@@ -126,7 +133,8 @@ func lanceTout(t *testing.T, st *tournoi.State, now time.Time) {
 }
 
 // TestRetraitResultatSuivantEnCours : le vainqueur du quart joue déjà la demi-finale que ce
-// quart alimente. Le retrait est accepté : la demi est signalée et son annulation proposée.
+// quart alimente : le résultat a servi, son retrait est refusé. Un retrait de version 3 a été
+// accepté et se rejoue ainsi : la demi est signalée et son annulation proposée.
 func TestRetraitResultatSuivantEnCours(t *testing.T) {
 	st, now := tableauDe8(t, 1)
 	lanceTout(t, st, now)
@@ -143,8 +151,9 @@ func TestRetraitResultatSuivantEnCours(t *testing.T) {
 	if quart == nil {
 		t.Fatal("aucun quart n'alimente la demi-finale lancée")
 	}
-	if err := st.Apply(tournoi.ResultWithdrawnEvent(quart.ID, now)); err != nil {
-		t.Fatalf("retrait refusé : %v", err)
+	refusé(t, st.Apply(tournoi.ResultWithdrawnEvent(quart.ID, now)), tournoi.RefusalLaterMatch)
+	if err := st.Apply(v3(tournoi.ResultWithdrawnEvent(quart.ID, now))); err != nil {
+		t.Fatalf("retrait de version 3 refusé : %v", err)
 	}
 	ann := annulations(st.ProposeAt(now))
 	if len(ann) != 1 || ann[0].Match != demie.ID {
@@ -153,7 +162,8 @@ func TestRetraitResultatSuivantEnCours(t *testing.T) {
 }
 
 // TestRetraitResultatJoueurOccupe : dans un suisse, le résultat de ronde 1 d'un joueur qui joue
-// sa ronde 2 ne se retire pas : rien ne le répare, il serait dans deux matchs en cours.
+// sa ronde 2 a servi ; en version 3, le refus disait que le joueur serait dans deux matchs en
+// cours.
 func TestRetraitResultatJoueurOccupe(t *testing.T) {
 	now := time.Date(2026, 9, 7, 10, 0, 0, 0, time.UTC)
 	st, _, err := tournoi.New(tournoi.Config{Name: "T", Phases: []tournoi.PhaseConfig{
@@ -177,7 +187,8 @@ func TestRetraitResultatJoueurOccupe(t *testing.T) {
 	for _, m := range ronde1 {
 		for _, r := range st.Running() {
 			if r.Has(m.A) || r.Has(m.B) {
-				refusé(t, st.Apply(tournoi.ResultWithdrawnEvent(m.ID, now)), tournoi.RefusalPlayerBusy)
+				refusé(t, st.Apply(tournoi.ResultWithdrawnEvent(m.ID, now)), tournoi.RefusalLaterMatch)
+				refusé(t, st.Apply(v3(tournoi.ResultWithdrawnEvent(m.ID, now))), tournoi.RefusalPlayerBusy)
 				return
 			}
 		}

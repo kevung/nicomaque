@@ -129,16 +129,18 @@ func (s *State) matchOf(g *GMatch) *Match {
 	return m
 }
 
-// WithdrawalRefusal : le retrait du résultat de Match est refusé, parce que l'état qui en
-// sortirait ne se répare pas par des annulations (Reason : RefusalTournamentClosed,
-// RefusalPhaseClosed, RefusalPlayerBusy, RefusalPlayerWithdrawn ; Player pour les deux
-// derniers). Seul le graphe d'une phase ouverte se répare, match suivant en cours compris :
-// bracket_source_unplayed et l'annulation en série.
+// WithdrawalRefusal : le retrait du résultat de Match est refusé. Reason dit pourquoi ; Player
+// nomme le joueur en cause (player_busy, player_withdrawn, later_match quand le match ultérieur
+// est le sien, later_bye), Since le match lancé depuis (later_match), Round la ronde de
+// l'exemption (later_bye), SidePhase la phase latérale ouverte (side_phase_opened).
 type WithdrawalRefusal struct {
-	Match  MatchID  `json:"match"`
-	Reason string   `json:"reason"`
-	Phase  int      `json:"phase"`
-	Player PlayerID `json:"player,omitempty"`
+	Match     MatchID  `json:"match"`
+	Reason    string   `json:"reason"`
+	Phase     int      `json:"phase"`
+	Player    PlayerID `json:"player,omitempty"`
+	Since     MatchID  `json:"since,omitempty"`
+	Round     int      `json:"round,omitempty"`
+	SidePhase int      `json:"side_phase,omitempty"`
 }
 
 // Raisons d'un WithdrawalRefusal.
@@ -147,13 +149,19 @@ const (
 	RefusalPhaseClosed      = "phase_closed"      // la phase suivante a pris ses entrants
 	RefusalPlayerBusy       = "player_busy"       // un joueur du match en joue un autre, hors de ce que le résultat alimente
 	RefusalPlayerWithdrawn  = "player_withdrawn"  // un joueur du match a quitté le tournoi
+	RefusalLaterMatch       = "later_match"       // un match lancé depuis a pu lire le résultat
+	RefusalLaterBye         = "later_bye"         // une exemption d'une ronde ultérieure a pu le lire
+	RefusalSidePhaseOpened  = "side_phase_opened" // une phase latérale a pris ses entrants de sa ronde
 )
 
-// withdrawalRefusal dit si le résultat de m peut être retiré. Un tournoi clos garderait un
-// classement final périmé ; une phase close a déjà transmis ses qualifiés ; un joueur en
-// match ailleurs se retrouverait dans deux matchs en cours — sauf dans un match de graphe que
-// ce résultat alimente, dont l'annulation est proposée ; un joueur retiré ne rejoue pas.
-func (s *State) withdrawalRefusal(m *Match) error {
+// withdrawalRefusal dit si le résultat de m peut être retiré par un événement de cette version
+// du journal. Un tournoi clos garderait un classement final périmé ; une phase close a déjà
+// transmis ses qualifiés ; un joueur retiré ne rejoue pas. Depuis versionRetraitServi, un
+// résultat qui a déjà servi ne se retire plus (servedRefusal). Un événement antérieur a été
+// joué sous la règle d'alors et se rejoue ainsi : un joueur en match ailleurs se retrouverait
+// dans deux matchs en cours — sauf dans un match de graphe que ce résultat alimente, dont
+// l'annulation est proposée.
+func (s *State) withdrawalRefusal(m *Match, version int) error {
 	refus := func(reason string, p PlayerID) error {
 		return &WithdrawalRefusal{Match: m.ID, Reason: reason, Phase: m.Phase, Player: p}
 	}
@@ -167,6 +175,11 @@ func (s *State) withdrawalRefusal(m *Match) error {
 		if s.Withdrawn[p] {
 			return refus(RefusalPlayerWithdrawn, p)
 		}
+	}
+	if version >= versionRetraitServi {
+		return s.servedRefusal(m)
+	}
+	for _, p := range []PlayerID{m.A, m.B} {
 		for _, id := range s.MatchOrder {
 			r := s.Matches[id]
 			if r.Status == Running && r.ID != m.ID && r.Has(p) && !s.fedBy(m, r) {

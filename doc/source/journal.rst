@@ -57,7 +57,7 @@ Structure d'un événement
 
 .. code:: go
 
-   const JournalVersion = 3 // version écrite dans chaque nouvel événement
+   const JournalVersion = 4 // version écrite dans chaque nouvel événement
 
    type EventKind string
 
@@ -128,7 +128,7 @@ Un événement est une structure « plate » : tous les types partagent les mêm
 inutiles restant vides. C'est un choix délibéré — il rend le journal lisible et évite la
 désérialisation polymorphe.
 
-``Version`` est le format du journal (``JournalVersion`` = 3). Un événement sans ce champ
+``Version`` est le format du journal (``JournalVersion`` = 4). Un événement sans ce champ
 (version 0) vient d'un journal antérieur aux codes structurés et est **converti à la lecture** :
 ``Replay`` applique ``Event.upgraded()`` à chaque événement, qui transforme un libellé texte
 « Ronde k » en ``Label{Kind: round, N: k}`` et renseigne ``Round`` (voir
@@ -137,7 +137,9 @@ version dépasse ``JournalVersion`` : il vient d'un moteur plus récent. La vers
 ``config_changed`` (voir « Journaux anciens » à la section ``config_changed``). La version 3 porte les refus
 ajoutés depuis — l'identifiant ``BYE`` dans ``player_added``, une entrée ``top:N`` sans N ≥ 1 dans ``created`` et
 ``config_changed`` : ils ne valent que pour un événement de version 3 ou plus, parce que ``Replay`` passe par
-``Apply`` et qu'un journal écrit avant eux doit se relire comme il a été joué. Les constructeurs d'événements de
+``Apply`` et qu'un journal écrit avant eux doit se relire comme il a été joué. La version 4 refuse le retrait
+d'un résultat qui a déjà servi (``result_withdrawn``) ; un retrait de version 3 se relit sous la règle d'alors.
+Les constructeurs d'événements de
 ``events.go`` posent la version : un ``Event`` écrit à la main sans version serait relu comme un
 journal ancien.
 
@@ -537,16 +539,29 @@ ignoré par tous les calculs (comptabilité, adversaires rencontrés, graphes).
    refus *WithdrawalRefusal (Reason) :
         tournoi clos → tournament_closed
         phase du match close (passage fait, ou consolante abandonnée) → phase_closed
-        m.A ou m.B retiré du tournoi → player_withdrawn
-        m.A ou m.B dans un autre match en cours → player_busy, sauf un match de graphe
-          dont la place descend de celle de m (signalé, annulation proposée)
+        m.A ou m.B retiré du tournoi, retrait différé compris → player_withdrawn (Player)
+        si ev.Version ≥ 4, le résultat a déjà servi :
+          un match non annulé lancé après m par m.A ou m.B, ou un match d'une ronde
+            suisse ultérieure de la phase → later_match (Since, Player s'il est de m)
+          une exemption d'une ronde ultérieure de la phase → later_bye (Round, Player)
+          une phase latérale dont la source est la ronde (ou le tour) de m, ouverte
+            ou abandonnée → side_phase_opened (SidePhase)
+        si ev.Version ≤ 3 : m.A ou m.B dans un autre match en cours → player_busy, sauf
+          un match de graphe dont la place descend de celle de m
    m.Status = Running ; m.Winner = "" ; m.ScoreA = m.ScoreB = 0 ; m.Forfeit = false ; m.End = zéro
    avant := aliveInSwiss() ; recompute() ; noteRevived(avant)
 
 Le résultat saisi par erreur (match pas fini, mauvaise table) est retiré ; le match redevient en
-cours et se saisit de nouveau par ``result``. Les matchs déjà lancés à partir de ce résultat
-restent : ``check`` les signale (``bracket_source_unplayed``) et ``proposeRepair`` en propose
-l'annulation, comme après une correction.
+cours et se saisit de nouveau par ``result``. Le retrait n'est permis que tant que le résultat
+n'a servi à rien : le moteur ne sait pas toujours dire ce qui en dépend — un appariement suisse
+lit le classement entier —, et un match redevenu en cours n'a pas de vainqueur à corriger. Un
+résultat qui a servi se corrige (``result_corrected``), dont la réparation est proposée ; ou le
+directeur annule d'abord les matchs lancés depuis (``match_cancelled``). Dans une phase latérale
+ouverte, ses propres résultats se retirent comme ailleurs.
+
+Un retrait de version 3 a été accepté alors qu'un match de graphe lancé à partir de ce résultat
+était en cours ; il se rejoue ainsi : ``check`` signale ce match (``bracket_source_unplayed``) et
+``proposeRepair`` en propose l'annulation, comme après une correction.
 
 ``bye``
 ~~~~~~~

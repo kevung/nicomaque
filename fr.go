@@ -356,6 +356,12 @@ func (r *WithdrawalRefusal) Error() string {
 		return fmt.Sprintf("match %s : %s joue un autre match, le résultat ne se retire pas tant qu'il est en cours", r.Match, r.Player)
 	case RefusalPlayerWithdrawn:
 		return fmt.Sprintf("match %s : %s a quitté le tournoi, le résultat ne se retire pas", r.Match, r.Player)
+	case RefusalLaterMatch:
+		return fmt.Sprintf("match %s : le match %s, lancé depuis, a pu dépendre de son résultat (corrigez-le plutôt)", r.Match, r.Since)
+	case RefusalLaterBye:
+		return fmt.Sprintf("match %s : l'exemption de %s en ronde %d a pu dépendre de son résultat (corrigez-le plutôt)", r.Match, r.Player, r.Round)
+	case RefusalSidePhaseOpened:
+		return fmt.Sprintf("match %s : la phase latérale %d a pris ses entrants de cette ronde (corrigez le résultat plutôt)", r.Match, r.SidePhase)
 	}
 	return fmt.Sprintf("match %s : retrait du résultat refusé (%s)", r.Match, r.Reason)
 }
