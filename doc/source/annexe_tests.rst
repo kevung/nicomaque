@@ -87,6 +87,8 @@ Compatibilité ascendante
 | 3       | ``player_added`` refuse l'identifiant ``BYE`` ; ``created`` et ``config_changed``      |
 |         | refusent une entrée ``top:N`` sans entier N ≥ 1 (lus comme avant en version 2)         |
 +---------+----------------------------------------------------------------------------------------+
+| 4       | ``result_withdrawn`` refuse un résultat qui a déjà servi (lu comme avant en version 3) |
++---------+----------------------------------------------------------------------------------------+
 
 ``testdata/journal_v0.json`` est un journal complet écrit dans la forme d'avant les codes structurés
 — aucun champ ``version``, aucun champ ``round``, un ``label`` qui était une chaîne française. Le

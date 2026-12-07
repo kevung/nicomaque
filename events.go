@@ -13,11 +13,17 @@ import (
 // version 1 qui le faisait reste accepté, sans effet, comme il l'a été.
 // 3 : player_added refuse l'identifiant BYE, created et config_changed une entrée top:N sans
 // N ≥ 1 ; un événement de version 2 qui les portait a été joué ainsi et se rejoue ainsi.
-const JournalVersion = 3
+// 4 : result_withdrawn refuse le retrait d'un résultat qui a déjà servi ; un retrait de version 3
+// accepté sous la règle d'alors se rejoue ainsi.
+const JournalVersion = 4
 
 // versionRefus : la version du journal à partir de laquelle les refus ajoutés depuis valent.
 // Un refus neuf ne s'applique jamais à un événement écrit avant lui : Replay passe par Apply.
 const versionRefus = 3
+
+// versionRetraitServi : la version du journal à partir de laquelle result_withdrawn refuse un
+// résultat qui a déjà servi.
+const versionRetraitServi = 4
 
 // EventKind est le type d'un événement du journal.
 type EventKind string
