@@ -7,6 +7,27 @@ Les versions suivent la numérotation sémantique. Une sortie du moteur qui chan
 (proposition, classement) donne une version mineure. Le format du journal est versionné
 indépendamment (champ ``version`` de chaque événement, voir :ref:`annexe_tests`).
 
+0.14.0 — 7 décembre 2026
+------------------------
+
+- Retrait d'un résultat (``result_withdrawn``) : il est refusé dès que le résultat a déjà servi.
+  Nouveaux codes de ``WithdrawalRefusal`` : ``later_match`` (un des deux joueurs a joué depuis un
+  match non annulé, ou un match d'une ronde suisse ultérieure), ``later_bye`` (une exemption d'une
+  ronde ultérieure), ``side_phase_opened`` (une phase latérale ouverte ou abandonnée sur la ronde
+  du match). ``WithdrawalRefusal`` porte ``Since``, ``Round`` et ``SidePhase`` (:ref:`journal`).
+- Le journal passe en version 4. Le refus neuf ne vaut que pour un retrait de version 4 : un
+  retrait de version 3 se rejoue sous la règle de 0.13.0. Un lecteur 0.13.0 refuse un journal de
+  version 4.
+
+0.13.0 — 6 décembre 2026
+------------------------
+
+- Retrait d'un résultat saisi : l'événement ``result_withdrawn`` ramène un match terminé à « en
+  cours ». Refus typés (``WithdrawalRefusal``) : ``tournament_closed``, ``phase_closed``,
+  ``player_busy``, ``player_withdrawn``. Un lecteur antérieur refuse un journal qui le contient.
+- Tableau à élimination : une place lancée dont le joueur n'est plus connu reçoit l'avertissement
+  ``bracket_source_unplayed`` et une proposition ``cancel_match``.
+
 0.12.0 — 27 novembre 2026
 -------------------------
 
